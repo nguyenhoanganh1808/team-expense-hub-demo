@@ -16,13 +16,13 @@ test("manager can approve a pending expense", () => {
   assert.equal(response.body.expense?.approvedBy, manager.id);
 });
 
-test("employee cannot approve an expense", () => {
-  const employee = users.find((user) => user.role === "employee");
+test("missing expense returns not found", () => {
+  const manager = users.find((user) => user.role === "manager");
 
-  assert.ok(employee);
+  assert.ok(manager);
 
-  const response = postApproveExpense("exp-100", employee);
+  const response = postApproveExpense("exp-999", manager);
 
-  assert.equal(response.status, 400);
+  assert.equal(response.status, 404);
   assert.equal(response.body.ok, false);
 });

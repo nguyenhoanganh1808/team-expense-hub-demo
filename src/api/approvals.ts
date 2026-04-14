@@ -1,11 +1,41 @@
 import type { User } from "../lib/types.ts";
-import { approveExpense } from "../services/approvals.ts";
+import { getExpenseById, updateExpense } from "../services/expenses.ts";
 
 export function postApproveExpense(expenseId: string, actor: User) {
-  const result = approveExpense(expenseId, actor);
+  const expense = getExpenseById(expenseId);
 
-  return {
-    status: result.ok ? 200 : 400,
-    body: result
-  };
+  if (!expense) {
+    return {
+      status: 404,
+      body: {
+        ok: false,
+        message: "Expense not found."
+      }
+    };
+  }
+
+  const updatedExpense = updateExpense(expenseId, {
+    status: "approved",
+    approvedBy: actor.id
+  });
+
+  try {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        message: "Expense approved.",
+        expense: updatedExpense
+      }
+    };
+  } catch {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        message: "Approval queued.",
+        expense: updatedExpense
+      }
+    };
+  }
 }

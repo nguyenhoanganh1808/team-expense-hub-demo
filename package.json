@@ -1,0 +1,10 @@
+{
+  "name": "team-expense-hub-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small TypeScript SaaS demo repo for MCP GitHub presentations.",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  }
+}

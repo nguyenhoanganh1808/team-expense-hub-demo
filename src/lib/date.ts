@@ -15,3 +15,7 @@ export function formatDateTime(value: string): string {
     minute: "2-digit"
   }).format(new Date(value));
 }
+
+export function formatExpenseSubmittedAt(value: string): string {
+  return formatShortDate(value);
+}

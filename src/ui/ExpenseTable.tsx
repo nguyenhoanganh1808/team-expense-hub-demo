@@ -1,5 +1,5 @@
 import type { Expense } from "../lib/types.ts";
-import { formatShortDate } from "../lib/date.ts";
+import { formatExpenseSubmittedAt } from "../lib/date.ts";
 import { StatusBadge } from "./StatusBadge.tsx";
 
 export function ExpenseTable({ expenses }: { expenses: Expense[] }): string {
@@ -10,7 +10,7 @@ export function ExpenseTable({ expenses }: { expenses: Expense[] }): string {
         <td>${expense.id}</td>
         <td>${expense.department}</td>
         <td>$${(expense.amountCents / 100).toFixed(2)}</td>
-        <td>${formatShortDate(expense.submittedAt)}</td>
+        <td>${formatExpenseSubmittedAt(expense.submittedAt)}</td>
         <td>${StatusBadge({ status: expense.status })}</td>
       </tr>`
     )

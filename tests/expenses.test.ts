@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { buildApprovedExpensesCsv } from "../src/services/exports.ts";
+import { buildApprovedExpensesCsv, buildDepartmentCsv } from "../src/services/exports.ts";
 import { listApprovedExpenses } from "../src/services/expenses.ts";
 
 test("listApprovedExpenses returns approved expenses only", () => {
@@ -16,4 +16,11 @@ test("buildApprovedExpensesCsv includes a header row", () => {
 
   assert.match(csv, /^id,employeeId,department,amount,status,submittedAt,description/m);
   assert.match(csv, /exp-101/);
+});
+
+test("buildDepartmentCsv filters approved expenses by department", () => {
+  const csv = buildDepartmentCsv("Sales");
+
+  assert.match(csv, /exp-101/);
+  assert.doesNotMatch(csv, /Marketing/);
 });
